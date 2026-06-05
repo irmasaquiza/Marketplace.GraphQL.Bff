@@ -21,4 +21,10 @@ public interface IVuelosRestClient
         int idVuelo,
         string? clase,
         CancellationToken cancellationToken = default);
+
+    Task<List<RestAeropuertoItem>> BuscarAeropuertosAsync(
+        string? nombre,
+        int? idPais,
+        int limit,
+        CancellationToken cancellationToken = default);
 }

@@ -88,6 +88,19 @@ public class EscalaDto
     public string TipoEscala { get; set; } = string.Empty;
 }
 
+public class AeropuertoDto
+{
+    public int IdAeropuerto { get; set; }
+
+    public string CodigoIata { get; set; } = string.Empty;
+
+    public string Nombre { get; set; } = string.Empty;
+
+    public string? Ciudad { get; set; }
+
+    public string? Pais { get; set; }
+}
+
 public class AsientoDto
 {
     public int IdAsiento { get; set; }

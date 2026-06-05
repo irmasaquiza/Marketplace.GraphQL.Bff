@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Marketplace.GraphQL.Bff")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7b079a50cde648a48e481bc5c951037e9f937a4")]
 [assembly: System.Reflection.AssemblyProductAttribute("Marketplace.GraphQL.Bff")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Marketplace.GraphQL.Bff")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

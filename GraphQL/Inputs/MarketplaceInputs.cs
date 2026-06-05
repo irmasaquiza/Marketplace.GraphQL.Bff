@@ -60,12 +60,19 @@ public class CrearReservaInput
 
     public decimal TotalReserva { get; set; }
 
+    /// <summary>
+    /// Datos del pasajero a registrar en el bus si aún no existe idPasajero.
+    /// </summary>
+    public RegistrarPasajeroInput? Pasajero { get; set; }
+
     public List<CrearReservaDetalleInput> Detalles { get; set; } = [];
 }
 
 public class CrearReservaDetalleInput
 {
     public int IdPasajero { get; set; }
+
+    public RegistrarPasajeroInput? Pasajero { get; set; }
 
     public int IdAsiento { get; set; }
 

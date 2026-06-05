@@ -49,6 +49,17 @@ public class ReservasRestClient
             cancellationToken);
     }
 
+    public Task<RestReserva> GetReservaByIdAsync(
+        int idReserva,
+        string bearerToken,
+        CancellationToken cancellationToken = default)
+    {
+        return GetAsync<RestReserva>(
+            $"api/v1/reservas/{idReserva}",
+            bearerToken,
+            cancellationToken);
+    }
+
     public Task<RestReserva> PagarReservaAsync(
         int idReserva,
         PagarReservaInput input,

@@ -167,3 +167,26 @@ public class RestAsientoItem
 
     public string? Posicion { get; set; }
 }
+
+public class RestAeropuertoCiudad
+{
+    public string Nombre { get; set; } = string.Empty;
+}
+
+public class RestAeropuertoPais
+{
+    public string Nombre { get; set; } = string.Empty;
+}
+
+public class RestAeropuertoItem
+{
+    public int IdAeropuerto { get; set; }
+
+    public string CodigoIata { get; set; } = string.Empty;
+
+    public string Nombre { get; set; } = string.Empty;
+
+    public RestAeropuertoCiudad? Ciudad { get; set; }
+
+    public RestAeropuertoPais? Pais { get; set; }
+}

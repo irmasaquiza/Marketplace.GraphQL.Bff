@@ -66,3 +66,4 @@ c:\Users\User\OneDrive\Escritorio\Reto3\Marketplace.GraphQL.Bff\obj\Debug\net10.
 c:\Users\User\OneDrive\Escritorio\Reto3\Marketplace.GraphQL.Bff\obj\Debug\net10.0\Marketplace.GraphQL.Bff.pdb
 c:\Users\User\OneDrive\Escritorio\Reto3\Marketplace.GraphQL.Bff\obj\Debug\net10.0\Marketplace.GraphQL.Bff.genruntimeconfig.cache
 c:\Users\User\OneDrive\Escritorio\Reto3\Marketplace.GraphQL.Bff\obj\Debug\net10.0\ref\Marketplace.GraphQL.Bff.dll
+C:\Users\User\OneDrive\Escritorio\Reto3\Marketplace.GraphQL.Bff\obj\Debug\net10.0\Marketplace.GraphQL.Bff.sourcelink.json

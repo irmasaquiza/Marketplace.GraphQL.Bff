@@ -79,4 +79,29 @@ public class VuelosRestClient
             .Where(a => a.Disponible)
             .ToList();
     }
+
+    public async Task<List<RestAeropuertoItem>> BuscarAeropuertosAsync(
+        string? nombre,
+        int? idPais,
+        int limit,
+        CancellationToken cancellationToken = default)
+    {
+        var query = new List<string> { $"limit={limit}" };
+
+        if (!string.IsNullOrWhiteSpace(nombre))
+        {
+            query.Add($"nombre={Uri.EscapeDataString(nombre)}");
+        }
+
+        if (idPais.HasValue)
+        {
+            query.Add($"idPais={idPais.Value}");
+        }
+
+        var url = $"api/v1/booking/aeropuertos?{string.Join('&', query)}";
+
+        return await GetAsync<List<RestAeropuertoItem>>(
+            url,
+            cancellationToken: cancellationToken);
+    }
 }

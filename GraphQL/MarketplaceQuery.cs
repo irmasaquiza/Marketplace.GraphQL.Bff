@@ -63,6 +63,26 @@ public class MarketplaceQuery
             .ToList();
     }
 
+    public async Task<IReadOnlyList<AeropuertoDto>> Aeropuertos(
+        string? nombre,
+        int? idPais,
+        int? limit,
+        [Service] IVuelosRestClient vuelosClient,
+        CancellationToken cancellationToken)
+    {
+        var effectiveLimit = limit is null or <= 0 ? 50 : limit.Value;
+
+        var aeropuertos = await vuelosClient.BuscarAeropuertosAsync(
+            nombre,
+            idPais,
+            effectiveLimit,
+            cancellationToken);
+
+        return aeropuertos
+            .Select(MarketplaceMapper.ToAeropuertoDto)
+            .ToList();
+    }
+
     public async Task<IReadOnlyList<ReservaClienteDto>> MisReservas(
         [Service] IReservasRestClient reservasClient,
         [Service] IAuthTokenAccessor tokenAccessor,

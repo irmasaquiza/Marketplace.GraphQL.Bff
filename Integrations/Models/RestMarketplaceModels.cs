@@ -1,7 +1,10 @@
+using System.Text.Json.Serialization;
+
 namespace Marketplace.GraphQL.Bff.Integrations.Models;
 
 public class RestPasajero
 {
+    [JsonPropertyName("idPasajero")]
     public int IdPasajero { get; set; }
 
     public int? IdCliente { get; set; }
@@ -33,24 +36,34 @@ public class RestPasajero
 
 public class RestReserva
 {
+    [JsonPropertyName("idReserva")]
     public int IdReserva { get; set; }
 
+    [JsonPropertyName("guidReserva")]
     public Guid GuidReserva { get; set; }
 
+    [JsonPropertyName("codigoReserva")]
     public string CodigoReserva { get; set; } = string.Empty;
 
+    [JsonPropertyName("idCliente")]
     public int IdCliente { get; set; }
 
+    [JsonPropertyName("idVuelo")]
     public int IdVuelo { get; set; }
 
+    [JsonPropertyName("fechaReservaUtc")]
     public DateTime FechaReservaUtc { get; set; }
 
+    [JsonPropertyName("subtotalReserva")]
     public decimal SubtotalReserva { get; set; }
 
+    [JsonPropertyName("valorIva")]
     public decimal ValorIva { get; set; }
 
+    [JsonPropertyName("totalReserva")]
     public decimal TotalReserva { get; set; }
 
+    [JsonPropertyName("estadoReserva")]
     public string EstadoReserva { get; set; } = string.Empty;
 
     public string? ContactoEmail { get; set; }
@@ -59,21 +72,28 @@ public class RestReserva
 
     public string? Observaciones { get; set; }
 
+    [JsonPropertyName("detalles")]
     public List<RestReservaDetalle> Detalles { get; set; } = [];
 }
 
 public class RestReservaDetalle
 {
+    [JsonPropertyName("idDetalle")]
     public int IdDetalle { get; set; }
 
+    [JsonPropertyName("idPasajero")]
     public int IdPasajero { get; set; }
 
+    [JsonPropertyName("idAsiento")]
     public int IdAsiento { get; set; }
 
+    [JsonPropertyName("subtotalLinea")]
     public decimal SubtotalLinea { get; set; }
 
+    [JsonPropertyName("valorIvaLinea")]
     public decimal ValorIvaLinea { get; set; }
 
+    [JsonPropertyName("totalLinea")]
     public decimal TotalLinea { get; set; }
 }
 

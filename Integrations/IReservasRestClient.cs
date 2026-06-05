@@ -16,6 +16,11 @@ public interface IReservasRestClient
         string bearerToken,
         CancellationToken cancellationToken = default);
 
+    Task<RestReserva> GetReservaByIdAsync(
+        int idReserva,
+        string bearerToken,
+        CancellationToken cancellationToken = default);
+
     Task<List<RestReservaPortal>> GetMisReservasAsync(
         string bearerToken,
         CancellationToken cancellationToken = default);

@@ -36,17 +36,17 @@ builder.Services.AddCors(options =>
 
 RegisterHttpClient<IVuelosRestClient, VuelosRestClient>(
     builder,
-    options => options.Vuelos.BaseUrl,
+    options => options.Vuelos,
     "vuelos");
 
 RegisterHttpClient<IClientesRestClient, ClientesRestClient>(
     builder,
-    options => options.Clientes.BaseUrl,
+    options => options.Clientes,
     "clientes");
 
 RegisterHttpClient<IReservasRestClient, ReservasRestClient>(
     builder,
-    options => options.Reservas.BaseUrl,
+    options => options.Reservas,
     "reservas");
 
 builder.Services.AddScoped<IAuthTokenAccessor, HttpAuthTokenAccessor>();
@@ -55,7 +55,11 @@ builder.Services
     .AddGraphQLServer()
     .AddQueryType<MarketplaceQuery>()
     .AddMutationType<MarketplaceMutation>()
-    .AddErrorFilter<GraphQLErrorFilter>();
+    .AddErrorFilter<GraphQLErrorFilter>()
+    .ModifyRequestOptions(options =>
+    {
+        options.ExecutionTimeout = TimeSpan.FromSeconds(120);
+    });
 
 var app = builder.Build();
 
@@ -69,7 +73,7 @@ app.Run();
 
 static void RegisterHttpClient<TInterface, TImplementation>(
     WebApplicationBuilder builder,
-    Func<IntegrationOptions, string> baseUrlSelector,
+    Func<IntegrationOptions, ServiceEndpointOptions> endpointSelector,
     string clientName)
     where TInterface : class
     where TImplementation : class, TInterface
@@ -81,16 +85,20 @@ static void RegisterHttpClient<TInterface, TImplementation>(
             .Get<IntegrationOptions>()
             ?? new IntegrationOptions();
 
-        var baseUrl = baseUrlSelector(options);
+        var endpoint = endpointSelector(options);
 
-        if (string.IsNullOrWhiteSpace(baseUrl))
+        if (string.IsNullOrWhiteSpace(endpoint.BaseUrl))
         {
             throw new InvalidOperationException(
                 $"Integrations:{clientName}:BaseUrl no está configurada.");
         }
 
-        client.BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/");
-        client.Timeout = TimeSpan.FromSeconds(60);
+        var timeoutSeconds = endpoint.RequestTimeoutSeconds > 0
+            ? endpoint.RequestTimeoutSeconds
+            : 60;
+
+        client.BaseAddress = new Uri(endpoint.BaseUrl.TrimEnd('/') + "/");
+        client.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
         client.DefaultRequestHeaders.Add("Accept", "application/json");
     })
     .ConfigurePrimaryHttpMessageHandler(() =>
